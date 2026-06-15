@@ -1,0 +1,15 @@
+# ─── Composer ───────────────────────────────
+/vendor/
+
+# ─── Storage data ────────────
+storage/*
+!storage/.gitkeep
+# ─── OS files ───────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ─── IDE / Editor ───────────────────────────
+.vscode/
+.idea/
+*.suo
+*.user
