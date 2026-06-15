@@ -60,7 +60,7 @@ function require_login(): void
  */
 function check_session_timeout(): void
 {
-    $idleLimit = 15 * 60; // 15 phút (demo: đổi thành 60 để test nhanh)
+    $idleLimit = 15*60; // 15 phút (demo: đổi thành 60 để test nhanh)
 
     if (!isset($_SESSION['user_id'])) {
         return;
@@ -68,8 +68,9 @@ function check_session_timeout(): void
 
     $last = $_SESSION['last_activity_at'] ?? time();
     if (time() - $last > $idleLimit) {
-        logout_clean();
-        session_start();
+       unset($_SESSION['user_id']);
+        unset($_SESSION['user_role']); 
+        $_SESSION['timeout_triggered'] = true;
         flash_set('error', 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.');
         redirect('/login');
     }
@@ -91,7 +92,7 @@ function check_session_context(): void
 
     if ($savedAgent !== '' && $savedAgent !== $currentAgent) {
         logout_clean();
-        session_start();
+        $_SESSION = [];
         flash_set('error', 'Phiên có dấu hiệu bất thường. Vui lòng đăng nhập lại.');
         redirect('/login');
     }
